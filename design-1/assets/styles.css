@@ -1,0 +1,639 @@
+/* ==========================================================================
+   امیرحسین و فاطمه — کارت عروسی
+   ========================================================================== */
+
+:root {
+  --cream:      #faf5ec;
+  --cream-deep: #f2e8da;
+  --beige:      #e8ddcc;
+  --gold:       #b08d57;
+  --gold-soft:  #c8ab7d;
+  --brown:      #4a3526;
+  --ink:        #43331f;
+  --muted:      #7c674f;
+
+  --font-body: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Gulzar", "Vazirmatn", serif;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.9;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+::selection { background: #e3d0b0; color: #3a2b1c; }
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ------------------------------- shared ---------------------------------- */
+
+.script-heading {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 7.4vw, 2.5rem);
+  line-height: 1.9;
+  color: #463322;
+  margin: 0;
+}
+
+.kicker {
+  margin: .3rem 0 0;
+  font-size: .7rem;
+  color: #83705c;
+  word-spacing: .5em;
+}
+
+.kicker--light { color: #c2a983; }
+
+.divider {
+  width: min(72vw, 260px);
+  height: auto;
+  opacity: .85;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .7rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s var(--ease);
+}
+
+.btn:active { transform: translateY(1px) scale(.99); }
+
+.btn svg { flex: none; opacity: .9; }
+
+.btn--gold {
+  background: linear-gradient(180deg, #c9ae7f 0%, #b08d57 100%);
+  color: #fffdf7;
+  box-shadow: 0 10px 22px -14px rgba(110, 82, 45, .85);
+}
+
+.btn--solid {
+  background: var(--brown);
+  color: #fbf3e6;
+  box-shadow: 0 10px 22px -14px rgba(60, 42, 28, .8);
+}
+
+.btn--ghost {
+  border-color: #cfb995;
+  color: #6d5b47;
+  background: rgba(255, 255, 255, .25);
+}
+
+@media (hover: hover) {
+  .btn--gold:hover { box-shadow: 0 14px 26px -14px rgba(110, 82, 45, .9); transform: translateY(-1px); }
+  .btn--ghost:hover { background: rgba(255, 255, 255, .6); }
+}
+
+/* -------------------------------- hero ----------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.9rem, 4vw, 1.6rem);
+  min-height: 100svh;
+  padding: clamp(2rem, 9vw, 4rem) 1.25rem clamp(4rem, 12vw, 6rem);
+  text-align: center;
+  background:
+    radial-gradient(115% 70% at 50% 14%, #fffdf9 0%, #f9f3e9 42%, #f5eddf 78%, #faf5ec 100%);
+}
+
+.hero__inner {
+  position: relative;
+  width: min(92vw, 460px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.hero__wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 22px 26px rgba(126, 100, 62, .1));
+}
+
+.hero__names {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-bottom: .1em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.hero__name {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(2.05rem, 10.4vw, 3.25rem);
+  line-height: 1.55;
+  color: #46321f;
+  white-space: nowrap;
+}
+
+.hero__amp {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  margin: .42em 0 .5em;
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 6vw, 2rem);
+  line-height: 1;
+  color: #a8845a;
+}
+
+.hero__amp::before,
+.hero__amp::after {
+  content: "";
+  display: block;
+  width: clamp(20px, 7vw, 40px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 171, 125, 0), #c8ab7d);
+}
+
+.hero__amp::after { transform: scaleX(-1); }
+
+.hero__date {
+  margin: 0;
+  font-size: .74rem;
+  color: var(--muted);
+  word-spacing: .55em;
+}
+
+.hero__cue {
+  position: absolute;
+  bottom: clamp(1.2rem, 5vw, 2.2rem);
+  left: 50%;
+  translate: -50% 0;
+  color: var(--gold);
+  opacity: .75;
+  animation: cue 2.6s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%, 100% { transform: translateY(0); opacity: .45; }
+  50%      { transform: translateY(5px); opacity: .9; }
+}
+
+/* ------------------------------- invite ---------------------------------- */
+
+.invite {
+  position: relative;
+  padding: clamp(2.6rem, 10vw, 4.5rem) 1.25rem 1.2rem;
+  text-align: center;
+  background: var(--cream);
+}
+
+.invite__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.1rem, 4.5vw, 1.7rem);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.sprig {
+  width: min(66vw, 250px);
+  height: auto;
+  opacity: .95;
+}
+
+.eyebrow {
+  margin: 0;
+  max-width: 32ch;
+  font-size: .79rem;
+  line-height: 2.25;
+  word-spacing: .16em;
+  color: #6d5b47;
+  text-wrap: balance;
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date__month,
+.date__year {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--muted);
+  word-spacing: .55em;
+}
+
+.date__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 4vw, 1.35rem);
+  margin: .25rem 0;
+}
+
+.date__side {
+  font-size: .8rem;
+  color: #6d5b47;
+}
+
+.date__rule {
+  width: 1px;
+  height: 2.1rem;
+  background: linear-gradient(180deg, transparent, #c6b294, transparent);
+}
+
+.date__day {
+  font-size: clamp(1.85rem, 7vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #46321f;
+  font-variant-numeric: tabular-nums;
+}
+
+.venue {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.95;
+}
+
+.venue__name {
+  color: #4d3a26;
+  font-weight: 500;
+}
+
+.venue__addr {
+  font-size: .74rem;
+  color: var(--muted);
+}
+
+.spray {
+  display: block;
+  width: min(80vw, 320px);
+  height: auto;
+  margin: clamp(2rem, 7vw, 3rem) auto 0;
+  opacity: .95;
+}
+
+/* --------------------------------- day ----------------------------------- */
+
+.day {
+  padding: clamp(3rem, 11vw, 5rem) 1.25rem;
+  text-align: center;
+  background: #fffdf9;
+}
+
+.day__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.day__heart {
+  color: var(--gold);
+  opacity: .75;
+  margin-bottom: 1.1rem;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  bottom: 1.3rem;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent 0%, #d9c8ad 12%, #d9c8ad 88%, transparent 100%);
+}
+
+.tl {
+  display: grid;
+  grid-template-columns: 1fr 2.1rem 1fr;
+  align-items: center;
+  padding: .85rem 0;
+}
+
+.tl__event {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .1rem;
+  text-align: start;
+  padding-inline-start: .35rem;
+}
+
+.tl__title {
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.75;
+  color: #3f3123;
+}
+
+.tl__note {
+  font-size: .67rem;
+  line-height: 1.7;
+  color: #83705c;
+}
+
+.tl__dot {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  justify-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b08d57;
+  box-shadow: 0 0 0 4px #fffdf9, 0 0 0 5px #e7d8c3;
+}
+
+.tl__time {
+  display: inline-flex;
+  grid-column: 3;
+  justify-self: start;
+  align-items: center;
+  gap: .35rem;
+  padding-inline-start: .35rem;
+  font-size: .82rem;
+  color: #7a6752;
+}
+
+.tl__time svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  opacity: .85;
+}
+
+.signature {
+  margin: 1.5rem 0 .6rem;
+  font-family: var(--font-script);
+  font-size: 1rem;
+  line-height: 2;
+  color: #9c8670;
+}
+
+/* --------------------------------- poem ---------------------------------- */
+
+.poem {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.2rem, 12vw, 5.5rem) 1.25rem;
+  text-align: center;
+  background: var(--brown);
+  color: #f5ead8;
+}
+
+.poem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 58% at 50% 42%, rgba(255, 240, 214, .1), transparent 72%);
+}
+
+.poem__inner {
+  position: relative;
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.poem__verse {
+  margin: 1.3rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 4.8vw, 1.45rem);
+  line-height: 2.5;
+  color: #f7eddc;
+}
+
+.poem__author {
+  margin: 1.1rem 0 0;
+  font-size: .68rem;
+  color: #c6ac88;
+  word-spacing: .3em;
+}
+
+/* ------------------------------- contact --------------------------------- */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: clamp(3rem, 11vw, 5rem) 1.25rem;
+  text-align: center;
+  background: var(--cream);
+}
+
+.contact__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(86vw, 400px);
+  aspect-ratio: 1;
+  margin-bottom: -.4rem;
+}
+
+.contact__wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .9;
+}
+
+.contact__in-ring {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  width: 58%;
+}
+
+.script-heading--sm { font-size: clamp(1.45rem, 6vw, 1.95rem); }
+
+.contact__phone {
+  direction: ltr;
+  font-size: clamp(.86rem, 3.7vw, 1rem);
+  color: #5b4634;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+.contact__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .72rem;
+  color: #8a7660;
+  text-decoration: none;
+  direction: ltr;
+}
+
+.contact__mail svg { color: var(--gold); opacity: .8; }
+
+.rsvp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .85rem;
+  margin-top: .5rem;
+}
+
+.rsvp__lead {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 2;
+  color: #8a7660;
+  text-wrap: balance;
+}
+
+.closing {
+  max-width: 30ch;
+  margin: .3rem 0 0;
+  font-size: .76rem;
+  line-height: 2.25;
+  color: #6d5b47;
+  text-wrap: balance;
+}
+
+.contact__heart {
+  margin-top: .9rem;
+  color: var(--gold);
+  opacity: .65;
+}
+
+/* -------------------------------- footer --------------------------------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding: 1.7rem 1.25rem 2.1rem;
+  text-align: center;
+  background: var(--cream-deep);
+}
+
+.footer__names {
+  font-family: var(--font-script);
+  font-size: .95rem;
+  line-height: 1.9;
+  color: #7a6752;
+}
+
+.footer__meta {
+  font-size: .64rem;
+  color: #75654f;
+  word-spacing: .35em;
+}
+
+/* ------------------------------- reveals --------------------------------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* wider screens: keep the invitation card centered, add breathing room */
+
+@media (min-width: 720px) {
+  body { font-size: 17px; }
+  .hero__inner { width: min(56vw, 480px); }
+  .timeline { max-width: 32rem; }
+  .tl { padding: 1rem 0; }
+}
+
+@media (min-width: 900px) {
+  .hero__inner { width: min(44vw, 520px); }
+  .invite__inner,
+  .day__inner { max-width: 38rem; }
+  .timeline { max-width: 34rem; }
+  .tl__title { font-size: 1rem; }
+  .tl__note { font-size: .72rem; }
+  .contact__frame { width: min(56vw, 430px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
