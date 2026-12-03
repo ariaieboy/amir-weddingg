@@ -1,0 +1,9 @@
+{
+  "name": "amir-wedding-tools",
+  "private": true,
+  "type": "module",
+  "description": "Local QA helpers for the invitation designs (not part of any page)",
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}
