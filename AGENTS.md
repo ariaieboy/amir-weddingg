@@ -12,7 +12,7 @@ The user's favourite is **`design-1/`** (cream/gold botanical). They asked for a
 
 Deep crimson velvet + ornate gold arch + cream paper with floral embossing + wax seal + falling rose petals. The site must be **full-viewport on mobile and change pages one at a time on scroll** (CSS scroll snap), with a “tap the seal to open” cover.
 
-`design-8/` currently contains **only the reference image and `BRIEF.md`** — the page has not been built yet.
+`design-8/` is now **built** («مهر و گل»): six snap pages, sealed envelope cover, gold arch, petals. It is QA-clean at 320 / 390 / 1280 px and listed first in the root gallery. The work is **uncommitted**; do not commit or push unless the user asks. See `HANDOFF.md` → “Design-8 — as built”.
 
 ## Rules
 

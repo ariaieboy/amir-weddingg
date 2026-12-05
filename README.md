@@ -1,6 +1,6 @@
 # کارت عروسی امیرحسین و فاطمه
 
-Seven independent, single-page Persian (RTL) wedding invitations. Plain HTML, CSS and a few lines of JavaScript — no build step, no dependencies, no external requests: fonts and ornaments are bundled inside each folder.
+Eight independent, single-page Persian (RTL) wedding invitations. Plain HTML, CSS and a few lines of JavaScript — no build step, no dependencies, no external requests: fonts and ornaments are bundled inside each folder.
 
 Open **`index.html`** in the project root to see all of them side by side and pick one.
 
@@ -8,6 +8,7 @@ Open **`index.html`** in the project root to see all of them side by side and pi
 
 | Folder | Name | Palette | Character |
 | --- | --- | --- | --- |
+| `design-8/` | مهر و گل | crimson · gold · cream | velvet and wax: ornate gold arch, embossed envelope with a tap-to-open seal, falling petals, six full-screen pages that snap one at a time |
 | `design-7/` | شیشه | near-black · violet · cyan · pink | modern glass: aurora light, blurred glass panels, gradient type, spotlight follow, live countdown, scroll-linked timeline |
 | `design-1/` | گیاه‌شناسی | cream · gold · brown | the first version: botanical line art, wreath, Hafez verse, classic and quiet |
 | `design-2/` | شب مخملی | ink-plum · gold · cream | dark and formal: starfield, mihrab arch around the names, diamond timeline |
@@ -65,14 +66,14 @@ design-N/assets/styles.css  layout, palette, type
 design-N/assets/main.js     reveal-on-scroll (design-5 and design-7 also run the countdown)
 design-N/assets/fonts.css   @font-face declarations
 design-N/assets/fonts/*     woff2 subsets, self-hosted
-design-N/assets/*.svg       ornaments (design-1, design-4)
+design-N/assets/*.svg       ornaments (design-1, design-4, design-8)
 ```
 
 Folders are fully self-contained: copy any `design-N/` to a new folder to start from it.
 
 ## Notes
 
-- Typography: **Vazirmatn** for body text everywhere, plus one display face per design — Gulzar (design-1), Amiri (design-2), Markazi Text (design-3), Lalezar (design-4), Space Mono (design-5), Marhey (design-6), Sora (design-7, Latin and labels). All subsets are local, so the pages work offline.
+- Typography: **Vazirmatn** for body text everywhere, plus one display face per design — Gulzar (design-1 and design-8), Amiri (design-2), Markazi Text (design-3), Lalezar (design-4), Space Mono (design-5), Marhey (design-6), Sora (design-7, Latin and labels). All subsets are local, so the pages work offline.
 - No photos of the bride, and no photos at all: every illustration is CSS or hand-written SVG.
 - Scroll reveals respect `prefers-reduced-motion`; with JavaScript disabled all content is simply visible.
 - Buttons that need it are real links (`tel:`, `mailto:`, WhatsApp, Google Maps) and open in a new tab where appropriate.

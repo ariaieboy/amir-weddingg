@@ -27,4 +27,4 @@ Same as the other designs: جمعه ۲۰ آذر ۱۴۰۵ · ۱۷:۰۰ · تال�
 
 ## Status
 
-Not built yet. Fonts, SVGs, HTML, CSS and JS all still to do. Copy the fonts and reusable ornaments from `../design-1/assets/`.
+**Built.** All six pages, the sealed cover, chrome, animations and fallbacks are implemented. QA-clean at 320 / 390 / 1280 px. See `../HANDOFF.md` → “Design-8 — as built” for implementation notes and pitfalls. Work is uncommitted.

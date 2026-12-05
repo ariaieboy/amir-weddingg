@@ -1,18 +1,18 @@
 # HANDOFF — amir-wedding
 
-Last updated: **2026-12-03**. Branch `main`, all work committed and pushed.
+Last updated: **2026-12-05**. Branch `main`. `design-8` is built and QA-clean but **not committed** — the working tree has new files under `design-8/` plus edits to the gallery, `README.md` and this file.
 
 ## Snapshot
 
 | Item | State |
 | --- | --- |
 | `design-1` … `design-7` | **Complete**, QA-clean at 320 / 390 / 1280 px |
-| Root gallery (`index.html` + `assets/gallery.css`) | Complete, lists all 7 designs |
-| `README.md` | Updated with all 7 designs, placeholder table, countdown notes |
-| `design-8/` | **Not built** — only `BRIEF.md` and `_reference/cover-reference.png` |
-| Git | Working tree clean before handoff; handoff docs added in a follow-up commit |
+| `design-8` | **Complete** («مهر و گل»), QA-clean at 320 / 390 / 1280 px; uncommitted |
+| Root gallery (`index.html` + `assets/gallery.css`) | Complete, lists all 8 designs, design-8 first with a wax-seal thumbnail |
+| `README.md` | Updated with all 8 designs, placeholder table, countdown notes |
+| Git | Last commit `50020f8` (handoff docs). All design-8 work is local only. |
 
-`design-7` (“شیشه”) is the newest completed design: dark glass/aurora with a countdown, spotlight and scroll-linked timeline. The user still prefers **`design-1`**.
+`design-8` (“مهر و گل”) is the newest completed design: crimson velvet, gold arch, embossed cream envelope with a tap-to-open wax seal, petals, six snap pages. The user still prefers **`design-1`**.
 
 ## The new request
 
@@ -144,16 +144,30 @@ Copy from `design-1/assets/fonts/`: `gulzar-400-arabic.woff2`, `gulzar-400-latin
 - WhatsApp: `https://wa.me/989123456789?text=...` (copy the encoded message from `design-1/index.html`)
 - Map: `https://www.google.com/maps/search/?api=1&query=تهران+تالار+قصر+آیین`
 
+## Design-8 — as built
+
+Everything in the brief above is implemented. Details worth knowing before editing:
+
+- **Files:** `design-8/index.html`, `design-8/assets/styles.css`, `design-8/assets/main.js`, plus `arch.svg`, `flourish.svg`, and the design-1 copies (`divider.svg`, `sprig.svg`, `spray.svg`, fonts).
+- **Deck:** `.deck` is the nested scroller (`100svh`, `scroll-snap-type: y mandatory`); each `.page` is `100svh` with `scroll-snap-stop: always`. The deck starts with `is-locked` and `body.at-cover`; tapping `[data-open]` runs the flap/seal animation, scrolls to page 2 after **780 ms**, and clears the lock and `is-opening` at **1850 ms**. The seal is a real `<button>` and the flap/card reset correctly when returning to page 1.
+- **Cover:** cream envelope with a V flap (`clip-path`), embossed floral data-URI pattern, gold arch SVG behind it, wax seal at the flap point with an «ا · ف» monogram. The flap uses `backface-visibility: hidden` so it vanishes past 90° instead of sticking above the envelope. Flap height and seal `top` are both **58%** — keep them in sync.
+- **Chrome:** fixed monogram, page counter (`۰۲ / ۰۶`), vertical pager and a “بالا بکشید” cue. Pager buttons are 20×20 px hit areas with a 6 px dot drawn via `::before` (passes the tap-target check); the active dot grows to 18 px. Native `href="#id"` is not used — `data-goto` + JS `scrollTo`.
+- **Reveals:** `body.anim .rise` starts hidden; `.page.is-live` is added **once** per page and never removed, so content does not flash out when leaving. Page 2 onward is revealed on first activation; `prefers-reduced-motion` shows everything and disables petals.
+- **Petals:** 12 on phones / 18 on desktop, CSS-only, behind the content (`z-index: 1`), `transform`/`opacity` only; calmer opacity on cream pages.
+- **Program page:** the list is `width: max-content` with `grid-template-columns: 52px minmax(0, max-content)` so the time column hugs the text instead of stretching across the sheet.
+- **No-JS:** the deck is not locked (the lock class is added by JS), the seal button is inert, and all six pages remain visible and scrollable.
+- **Gallery:** design-8 is the first card, with `.thumb--seal` (maroon + gold arch + cream card + wax monogram). Ordinals are ۰۱–۰۸.
+
 ## Suggested order of work
 
-1. Copy fonts + `fonts.css`; scaffold `design-8/index.html`, `styles.css`, `main.js`.
-2. Build the snap deck + fixed chrome (dots, counter, monogram) with placeholder pages.
-3. Build the cover: paper card, embossed corners, arch, seal, petals, open animation + scroll lock.
-4. Fill pages 2–6 with real copy; tune type scale so each fits `100svh` at 320×720 and 390×844.
-5. Add page activation animations (arch draw, stagger, shimmer, timeline line).
-6. QA at 320 / 390 / 1280; verify open flow, dots, keyboard, reduced motion, no-JS.
-7. Add the card to the root gallery (8th entry) and update `README.md` + this handoff.
-8. Only then ask the user whether to commit/push.
+1. ~~Copy fonts + `fonts.css`; scaffold `design-8/index.html`, `styles.css`, `main.js`.~~
+2. ~~Build the snap deck + fixed chrome (dots, counter, monogram) with placeholder pages.~~
+3. ~~Build the cover: paper card, embossed corners, arch, seal, petals, open animation + scroll lock.~~
+4. ~~Fill pages 2–6 with real copy; tune type scale so each fits `100svh` at 320×720 and 390×844.~~
+5. ~~Add page activation animations (arch draw, stagger, shimmer, timeline line).~~
+6. ~~QA at 320 / 390 / 1280; verify open flow, dots, keyboard, reduced motion, no-JS.~~
+7. ~~Add the card to the root gallery (8th entry) and update `README.md` + this handoff.~~
+8. **Remaining:** ask the user whether to commit/push. Do not commit unprompted.
 
 ## QA harness
 
@@ -205,6 +219,12 @@ The scripts import `playwright-core` by default; set `PLAYWRIGHT_MODULE` to an a
 - **Gulzar numerals:** use Vazirmatn for dates/times; only use Gulzar for words.
 - **Performance:** limit `filter: blur()`/`backdrop-filter` on large fixed layers; petals should be `transform`/`opacity` only.
 - **No photos, no bride, no Ganesha, no Hindi.**
+- **Flap mirroring:** `.envelope__flap` needs `backface-visibility: hidden` (and `-webkit-` prefix) or the open flap sticks up above the envelope.
+- **Seal alignment:** the seal sits on the flap point; changing the flap height means changing the seal's `top` to match. Currently both are 58%.
+- **Tiny pager dots:** give the `<button>` a real hit area and draw the visual dot with `::before`, otherwise `tools/qa.mjs` reports sub-28 px tap targets.
+- **Re-reveal flash:** adding/removing `.is-live` on every page change makes content vanish while the page slides away. Add it once and keep it.
+- **Program grid:** a `1fr` body column stretches rows to the sheet width and leaves a big gap before the time; use `max-content` + `minmax(0, max-content)`.
+- **Petals over copy:** keep the fixed petal layer below the deck (`z-index: 1`) so text is never obscured.
 
 ## Resuming at home
 
@@ -214,4 +234,4 @@ cd ~/code/amir-wedding
 python3 -m http.server 8787
 ```
 
-Then: read `AGENTS.md` and this file, open `design-1/` and `design-8/_reference/cover-reference.png`, and start with the “Suggested order of work” above. The user is waiting for `design-8` specifically; everything else is finished.
+Then: read `AGENTS.md` and this file and open `design-8/` (the gallery card is first). All eight designs are finished; the only open item is asking the user whether to commit and push the design-8 work.
