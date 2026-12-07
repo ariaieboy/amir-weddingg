@@ -1,18 +1,23 @@
 # HANDOFF — amir-wedding
 
-Last updated: **2026-12-05**. Branch `main`. `design-8` is built and QA-clean but **not committed** — the working tree has new files under `design-8/` plus edits to the gallery, `README.md` and this file.
+Last updated: **2026-12-07**. Branch `main`. `design-8` and `design-9` are both built and QA-clean. `design-8` is committed (`6a15cfe`); `design-9` is **not committed** — the working tree has the new `design-9/` folder plus edits to the gallery, `README.md`, `AGENTS.md` and this file.
 
 ## Snapshot
 
 | Item | State |
 | --- | --- |
 | `design-1` … `design-7` | **Complete**, QA-clean at 320 / 390 / 1280 px |
-| `design-8` | **Complete** («مهر و گل»), QA-clean at 320 / 390 / 1280 px; uncommitted |
-| Root gallery (`index.html` + `assets/gallery.css`) | Complete, lists all 8 designs, design-8 first with a wax-seal thumbnail |
-| `README.md` | Updated with all 8 designs, placeholder table, countdown notes |
-| Git | Last commit `50020f8` (handoff docs). All design-8 work is local only. |
+| `design-8` | **Complete** («مهر و گل»), QA-clean at 320 / 390 / 1280 px; committed in `6a15cfe` |
+| `design-9` | **Complete** («کاغذ و مهر»), QA-clean at 320 / 390 / 1280 px; uncommitted |
+| Root gallery (`index.html` + `assets/gallery.css`) | Complete, lists all 9 designs, design-9 first with an envelope thumbnail (design-8 second) |
+| `README.md` | Updated with all 9 designs, placeholder table, countdown notes |
+| Git | Last commit `6a15cfe` (design-8). All design-9 work is local only. |
 
-`design-8` (“مهر و گل”) is the newest completed design: crimson velvet, gold arch, embossed cream envelope with a tap-to-open wax seal, petals, six snap pages. The user still prefers **`design-1`**.
+`design-8` («مهر و گل») is the flashy fantasy version: crimson velvet, gold arch, embossed cream envelope with a tap-to-open wax seal, petals, six snap pages.
+
+`design-9` («کاغذ و مهر») is the same wedding dressed as a **real printed suite**: heavy cotton paper, blind-embossed florals, a stacked deck edge, foil type, an irregular wax seal, all on velvet. It reuses design-8's deck/seal/reveal mechanics but replaces every material.
+
+The user still prefers **`design-1`**.
 
 ## The new request
 
@@ -144,6 +149,25 @@ Copy from `design-1/assets/fonts/`: `gulzar-400-arabic.woff2`, `gulzar-400-latin
 - WhatsApp: `https://wa.me/989123456789?text=...` (copy the encoded message from `design-1/index.html`)
 - Map: `https://www.google.com/maps/search/?api=1&query=تهران+تالار+قصر+آیین`
 
+## Design-9 — as built
+
+The “make it look like a real wedding card” version. Mechanics are copied from design-8; the materials, palette and type treatment are new.
+
+- **Files:** `design-9/index.html`, `design-9/assets/styles.css`, `design-9/assets/main.js`, plus `spray.svg`, `sprig.svg`, `divider.svg`, `flourish.svg` and the fonts (all copied from design-8; design-8's `arch.svg` was dropped because the arch is gone). There is **no `_reference/`** in design-9 — the moodboard stays in `design-8/_reference/`.
+- **Copy/JS:** `main.js` is design-8's with three edits only: the header comment, 10/15 petals instead of 12/18, and a slightly shorter petal duration. Everything else (deck lock, 780 ms scroll, 1850 ms unlock, `.is-live` once) is unchanged.
+- **Material system (CSS only, no image files):**
+  - `--noise` — a 180 px data-URI fractal-noise tile, used as a multiply layer on the card, the envelope and as a fixed grain over the page.
+  - **Blind emboss:** `.card__emboss`, `.poem__sprig` and `.envelope__emboss` are the normal `spray.svg` / `sprig.svg` images run through `grayscale(1) sepia(.55) saturate(.55) brightness(1.4) contrast(.34)` — which collapses the illustration to a tone-on-tone ghost — plus two offset `drop-shadow`s (dark down-right, light up-left) for the bevel. No blend mode: `soft-light` + `invert(1)` was tried and read as a white glow, not paper.
+  - **Foil:** `.names__word` and `.script--foil` use a 6-stop gold ramp clipped to text with a slow sweep. The names are gold-only (design-8 mixed burgundy into the ramp).
+  - **Wax:** `.seal__wax` keeps the design-8 radial gradient and adds a `clip-path` polygon for the irregular pressed edge; `filter: url(#waxEdge)` (turbulence + displacement, defined inline in `index.html`) roughens it further.
+  - **Deck edge:** each `.card` and the `.envelope` has three stacked `box-shadow` layers (`#eadfc9` / `#dccbae` / `#cbb894`) plus a long soft drop shadow, so the stock looks 3–4 sheets thick.
+- **Layout:** `.card` is `min(88vw, 430px)` × `min(79svh, 625px)` with `overflow: hidden` (the embossed motifs bleed off the edges). The envelope is `min(84vw, 380px)` at `aspect-ratio: .7`.
+- **Small screens:** `@media (max-height: 640px)` drops the card to `74svh` and lifts the page padding so the “بالا بکشید” cue never sits on the card at 320×568.
+- **Page furniture:** page 3 has a gold flourish under the venue card to balance the sheet; page 4 keeps design-8's `max-content` program grid; page 6 keeps the static seal at the top of the RSVP.
+- **No-JS:** the cover-chrome hiding rule is gated with `.js` in design-9 (`.js body.at-cover:not(.is-open) …`), so with JavaScript off the monogram, counter and pager stay visible and the deck is scrollable. The seal is inert but `#invite` still works as a native anchor.
+- **Removed on purpose:** the gold arch, the damask shadow pattern, the petal glow, the shadow-heavy card bloom, and the envelope's bottom corner sprigs (they read as smudges on the paper edge).
+- **Gallery:** design-9 is the first card (`.thumb--stationery`: velvet + folded envelope + wax monogram), design-8 second. Ordinals are now ۰۱–۰۹.
+
 ## Design-8 — as built
 
 Everything in the brief above is implemented. Details worth knowing before editing:
@@ -156,7 +180,7 @@ Everything in the brief above is implemented. Details worth knowing before editi
 - **Petals:** 12 on phones / 18 on desktop, CSS-only, behind the content (`z-index: 1`), `transform`/`opacity` only; calmer opacity on cream pages.
 - **Program page:** the list is `width: max-content` with `grid-template-columns: 52px minmax(0, max-content)` so the time column hugs the text instead of stretching across the sheet.
 - **No-JS:** the deck is not locked (the lock class is added by JS), the seal button is inert, and all six pages remain visible and scrollable.
-- **Gallery:** design-8 is the first card, with `.thumb--seal` (maroon + gold arch + cream card + wax monogram). Ordinals are ۰۱–۰۸.
+- **Gallery:** design-8 is the second card, with `.thumb--seal` (maroon + gold arch + cream card + wax monogram).
 
 ## Suggested order of work
 
@@ -234,4 +258,4 @@ cd ~/code/amir-wedding
 python3 -m http.server 8787
 ```
 
-Then: read `AGENTS.md` and this file and open `design-8/` (the gallery card is first). All eight designs are finished; the only open item is asking the user whether to commit and push the design-8 work.
+Then: read `AGENTS.md` and this file and open `design-9/` (the gallery card is first). All nine designs are finished; the only open item is asking the user whether to commit and push the design-9 work.

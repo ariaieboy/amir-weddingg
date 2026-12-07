@@ -340,6 +340,92 @@ a { color: inherit; text-decoration: none; }
   color: #f0d9a8;
 }
 
+/* 00a — stationery */
+
+.thumb--stationery {
+  background-color: #34070f;
+  background-image:
+    radial-gradient(120% 90% at 22% -6%, rgba(255, 158, 140, .22), transparent 62%),
+    radial-gradient(90% 80% at 82% 108%, rgba(0, 0, 0, .55), transparent 74%),
+    repeating-linear-gradient(101deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(11deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 7px),
+    linear-gradient(158deg, #5b1020, #3a0813 46%, #24050c 100%);
+}
+
+.thumb__envelope {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 40%;
+  height: 54%;
+  transform: translate(-50%, -50%) rotate(-2.4deg);
+  background:
+    linear-gradient(180deg, #fdf8ec 0 57%, #f6ecda 57.4%, #f2e6d0 100%);
+  border-radius: 1px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .6),
+    inset 0 0 18px rgba(157, 116, 52, .14),
+    0 2px 0 #e4d6bc,
+    0 3px 0 #cdb995,
+    0 14px 22px -8px rgba(14, 1, 5, .72);
+}
+
+.thumb__envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58%;
+  background: linear-gradient(180deg, #fffcf3, #f4e9d5);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 2px 2px rgba(120, 85, 45, .22));
+}
+
+.thumb__envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0 57.4%, rgba(157, 116, 52, .3) 57.6%, transparent 58.2%),
+    linear-gradient(90deg, rgba(157, 116, 52, .22), transparent 3%, transparent 97%, rgba(157, 116, 52, .22));
+  border-radius: 1px;
+}
+
+.thumb__waxseal {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  transform: translate(-50%, -20%);
+  border-radius: 48% 52% 51% 49% / 50% 46% 54% 50%;
+  background: radial-gradient(circle at 33% 26%, #c15464, #8f2436 52%, #5d1020 88%);
+  box-shadow:
+    0 3px 6px -2px rgba(14, 1, 5, .8),
+    inset 0 1px 2px rgba(255, 225, 200, .34),
+    inset 0 -4px 6px rgba(0, 0, 0, .38),
+    0 0 0 1px rgba(240, 217, 164, .28);
+  color: #f4dfb8;
+  font-size: .5rem;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 1px rgba(40, 0, 8, .8);
+}
+
+.thumb--stationery .thumb__name {
+  bottom: 1rem;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: #f6e7cb;
+  text-shadow: 0 1px 4px rgba(20, 0, 6, .7);
+}
+
+.thumb--stationery .thumb__pill {
+  background: rgba(251, 245, 233, .1);
+  border: 1px solid rgba(212, 175, 106, .42);
+  color: #f0d9a8;
+}
+
 /* 01 — velvet night */
 
 .thumb--night {
