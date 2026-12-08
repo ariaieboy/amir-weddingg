@@ -1,6 +1,6 @@
 /* ==========================================================================
    design-8 — «مهر و گل»
-   Scroll-snap deck, sealed cover, reveals, petals.
+   Scroll-snap deck, sealed cover, reveals, petals (realistic physics).
    ========================================================================== */
 
 (() => {
@@ -10,24 +10,25 @@
   const deck = document.querySelector('[data-deck]');
   if (!deck) return;
 
-  const pages = Array.from(deck.querySelectorAll('[data-page]'));
-  const counter = document.querySelector('[data-counter]');
-  const pagerButtons = Array.from(document.querySelectorAll('.pager [data-goto]'));
-  const seal = document.querySelector('[data-open]');
+  const pages       = Array.from(deck.querySelectorAll('[data-page]'));
+  const counter     = document.querySelector('[data-counter]');
+  const pagerBtns   = Array.from(document.querySelectorAll('.pager [data-goto]'));
+  const seal        = document.querySelector('[data-open]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-  const faNumber = (value) =>
-    String(value).padStart(2, '0').replace(/\d/g, (digit) => FA_DIGITS[Number(digit)]);
+  const FA = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  const fa = v => String(v).padStart(2,'0').replace(/\d/g, d => FA[+d]);
 
   let current = 0;
-  let locked = true;
+  let locked  = true;
   let opening = false;
 
   body.classList.add('anim');
   deck.classList.add('is-locked');
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  /* ─── scroll helpers ─────────────────────────────────────────────────── */
 
   const pageStep = () => {
     const step = pages.length > 1 ? pages[1].offsetTop - pages[0].offsetTop : 0;
@@ -46,125 +47,190 @@
     if (!force && next === current) return;
     current = next;
 
-    // Reveal each page the first time it is reached, then keep it visible.
+    // reveal page on first arrival, keep visible after
     pages[next].classList.add('is-live');
 
-    if (counter) counter.textContent = `${faNumber(next + 1)} / ${faNumber(pages.length)}`;
+    if (counter) counter.textContent = `${fa(next + 1)} / ${fa(pages.length)}`;
 
-    pagerButtons.forEach((button, i) => {
-      if (i === next) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
+    // update body tone for chrome contrast
+    const tone = pages[next].dataset.tone || 'light';
+    body.dataset.tone = tone;
+    body.classList.toggle('at-cover', next === 0);
+
+    // pager dots
+    pagerBtns.forEach((btn, i) => {
+      btn.setAttribute('aria-current', String(i === next));
     });
-
-    body.dataset.tone = pages[next].dataset.tone || 'dark';
-
-    if (!body.classList.contains('is-open')) {
-      body.classList.toggle('at-cover', next === 0);
-    }
   }
 
-  function openInvite() {
-    if (opening) return;
+  /* ─── open cover ──────────────────────────────────────────────────────── */
 
+  function openCover() {
+    if (opening || !locked) return;
     opening = true;
-    body.classList.add('is-opening', 'is-open');
-    body.classList.remove('at-cover');
 
-    if (locked) {
-      deck.classList.remove('is-locked');
+    const wrapper = document.querySelector('.envelope');
+    if (!wrapper) return;
+
+    /* Stage 1 — seal cracks off (0ms, 300ms duration) */
+    wrapper.classList.add('is-breaking');
+
+    /* Stage 2 — flap folds open (320ms, 800ms duration) */
+    setTimeout(() => {
+      wrapper.classList.remove('is-breaking');
+      wrapper.classList.add('is-opening');
+    }, 320);
+
+    /* Stage 3 — card rises out (1150ms, 850ms duration) */
+    setTimeout(() => {
+      wrapper.classList.add('is-rising');
+    }, 1150);
+
+    /* Stage 4 — envelope fades, fixed ivory overlay covers screen (2050ms) */
+    setTimeout(() => {
+      wrapper.classList.remove('is-rising');
+      wrapper.classList.add('is-exiting');
+
+      /* create a fixed ivory overlay that fades in over everything */
+      const overlay = document.createElement('div');
+      overlay.className = 'envelope-overlay';
+      document.body.appendChild(overlay);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-visible');
+        });
+      });
+    }, 2050);
+
+    /* Navigate to page 2 after overlay covers the screen (2600ms) */
+    setTimeout(() => {
       locked = false;
-    }
+      deck.classList.remove('is-locked');
 
-    if (seal) seal.blur();
+      const pager = document.querySelector('.pager');
+      if (pager) pager.classList.add('is-visible');
 
-    // Let the wax seal break and the flap swing open, then move on.
-    window.setTimeout(() => goTo(1), reduceMotion ? 30 : 780);
-    window.setTimeout(() => {
-      body.classList.remove('is-opening');
-      opening = false;
-    }, reduceMotion ? 140 : 1850);
+      goTo(1);
+      setCurrent(1, true);
+
+      /* remove the overlay after page 2 has faded in */
+      setTimeout(() => {
+        const ov = document.querySelector('.envelope-overlay');
+        if (ov) {
+          ov.classList.remove('is-visible');
+          setTimeout(() => ov.remove(), 400);
+        }
+      }, 600);
+    }, 2600);
   }
 
-  /* ------------------------------ navigation ----------------------------- */
+  if (seal) {
+    seal.addEventListener('click', e => {
+      e.preventDefault();
+      openCover();
+    });
+    seal.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCover(); }
+    });
+  }
 
-  document.addEventListener('click', (event) => {
-    const opener = event.target.closest('[data-open]');
-    if (opener) {
-      event.preventDefault();
-      openInvite();
-      return;
-    }
+  /* ─── pager & keyboard ────────────────────────────────────────────────── */
 
-    const jump = event.target.closest('[data-goto]');
-    if (jump) {
-      event.preventDefault();
-      if (locked) return;
-      goTo(Number(jump.dataset.goto));
-    }
-  });
-
-  deck.addEventListener('keydown', (event) => {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-goto]');
+    if (!btn) return;
+    e.preventDefault();
     if (locked) return;
-    const key = event.key;
-
-    if (key === 'ArrowDown' || key === 'PageDown') {
-      event.preventDefault();
-      goTo(current + 1);
-    } else if (key === 'ArrowUp' || key === 'PageUp') {
-      event.preventDefault();
-      goTo(current - 1);
-    } else if (key === 'Home') {
-      event.preventDefault();
-      goTo(0);
-    } else if (key === 'End') {
-      event.preventDefault();
-      goTo(pages.length - 1);
-    }
+    goTo(Number(btn.dataset.goto));
   });
 
-  /* ------------------------------- tracking ------------------------------ */
+  deck.addEventListener('keydown', e => {
+    if (locked) return;
+    if      (e.key === 'ArrowDown'  || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowUp'    || e.key === 'PageUp')   { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home')                               { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End')                                { e.preventDefault(); goTo(pages.length - 1); }
+  });
 
-  let frame = 0;
+  /* ─── scroll tracking ─────────────────────────────────────────────────── */
+
+  let raf = 0;
   deck.addEventListener('scroll', () => {
-    if (frame) return;
-    frame = window.requestAnimationFrame(() => {
-      frame = 0;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
       const step = pageStep();
-      if (step <= 0) return;
-      setCurrent(Math.round(deck.scrollTop / step));
+      if (step > 0) setCurrent(Math.round(deck.scrollTop / step));
     });
   }, { passive: true });
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      if (locked) return;
-      goTo(current, 'auto');
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!locked) goTo(current, 'auto');
     }, 180);
   });
 
-  /* -------------------------------- petals ------------------------------- */
+  /* initial state */
+  setCurrent(0, true);
+
+  /* ─── petals ──────────────────────────────────────────────────────────── */
 
   const petalLayer = document.querySelector('[data-petals]');
   if (petalLayer && !reduceMotion) {
-    const count = window.innerWidth < 430 ? 12 : 18;
+    const count = window.innerWidth < 430 ? 14 : 22;
 
-    for (let i = 0; i < count; i += 1) {
-      const petal = document.createElement('span');
-      petal.className = 'petal';
-      petal.style.setProperty('--x', `${(Math.random() * 100).toFixed(2)}vw`);
-      petal.style.setProperty('--s', `${(6 + Math.random() * 8).toFixed(1)}px`);
-      petal.style.setProperty('--dur', `${(12 + Math.random() * 11).toFixed(1)}s`);
-      petal.style.setProperty('--delay', `${(-Math.random() * 22).toFixed(1)}s`);
-      petal.style.setProperty('--drift', `${(Math.random() * 160 - 80).toFixed(0)}px`);
-      petal.style.setProperty('--rot', `${(180 + Math.random() * 540).toFixed(0)}deg`);
-      petalLayer.appendChild(petal);
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+
+      const size  = (8 + Math.random() * 11).toFixed(1);   // 8–19 px
+      const dur   = (14 + Math.random() * 14).toFixed(1);  // 14–28 s
+      const delay = (-(Math.random() * 26)).toFixed(1);     // stagger: start mid-fall
+      const x     = (Math.random() * 105 - 2).toFixed(1);  // -2 – 103 vw
+      const rot   = (Math.random() * 360).toFixed(0);       // initial rotation
+      const spin  = ((Math.random() * 180 + 60) * (Math.random() < .5 ? 1 : -1)).toFixed(0); // ±60–240°
+      const tilt  = (20 + Math.random() * 50).toFixed(0);  // 20–70° rotateX
+      const flip  = (Math.random() * 40 - 20).toFixed(0);  // ±20° rotateY
+      const sway  = (12 + Math.random() * 28).toFixed(0);  // lateral sway 12–40 px
+
+      p.style.cssText = [
+        `--s:${size}px`,
+        `--dur:${dur}s`,
+        `--delay:${delay}s`,
+        `--x:${x}vw`,
+        `--rot:${rot}deg`,
+        `--spin:${spin}deg`,
+        `--tilt:${tilt}deg`,
+        `--flip:${flip}deg`,
+        `--sway:${sway}px`,
+      ].join(';');
+
+      petalLayer.appendChild(p);
     }
   }
 
-  /* -------------------------------- start -------------------------------- */
+  /* ─── countdown ───────────────────────────────────────────────────────── */
 
-  deck.scrollTop = 0;
-  setCurrent(0, true);
+  const countEl = document.querySelector('[data-countdown]');
+  if (countEl) {
+    const target = new Date('2026-12-11T17:00:00+03:30').getTime();
+
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) { countEl.textContent = 'امروز'; return; }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000)  / 60000);
+
+      const fmt = n => String(n).replace(/\d/g, x => FA[+x]);
+      countEl.textContent = `${fmt(d)} روز · ${fmt(h)} ساعت · ${fmt(m)} دقیقه`;
+    }
+
+    tick();
+    setInterval(tick, 30000);
+  }
+
 })();

@@ -1,23 +1,73 @@
 # HANDOFF — amir-wedding
 
-Last updated: **2026-12-07**. Branch `main`. `design-8` and `design-9` are both built and QA-clean. `design-8` is committed (`6a15cfe`); `design-9` is **not committed** — the working tree has the new `design-9/` folder plus edits to the gallery, `README.md`, `AGENTS.md` and this file.
+Last updated: **2026-12-08**. Branch `main`. `design-8` has been overhauled: the palette was shifted from deep crimson/maroon to warm ivory/champagne white with gold foil accents; all six pages are now light-toned; the petal animation was upgraded with organic two-lobe shapes and 3D tumble physics. `design-9` is **not committed** — the working tree has the new `design-9/` folder plus edits to the gallery, `README.md`, `AGENTS.md` and this file.
 
 ## Snapshot
 
 | Item | State |
 | --- | --- |
 | `design-1` … `design-7` | **Complete**, QA-clean at 320 / 390 / 1280 px |
-| `design-8` | **Complete** («مهر و گل»), QA-clean at 320 / 390 / 1280 px; committed in `6a15cfe` |
+| `design-8` | **Complete** («مهر و گل» — ivory/champagne overhaul), uncommitted local changes on top of `6a15cfe` |
 | `design-9` | **Complete** («کاغذ و مهر»), QA-clean at 320 / 390 / 1280 px; uncommitted |
 | Root gallery (`index.html` + `assets/gallery.css`) | Complete, lists all 9 designs, design-9 first with an envelope thumbnail (design-8 second) |
 | `README.md` | Updated with all 9 designs, placeholder table, countdown notes |
-| Git | Last commit `6a15cfe` (design-8). All design-9 work is local only. |
+| Git | Last commit `6a15cfe` (design-8). All design-9 work and the design-8 ivory overhaul are local only. |
 
-`design-8` («مهر و گل») is the flashy fantasy version: crimson velvet, gold arch, embossed cream envelope with a tap-to-open wax seal, petals, six snap pages.
+`design-8` («مهر و گل») — **2026-12-08 overhaul**: the original crimson-velvet theme was replaced with a warm **ivory/champagne linen** background. All six pages are now light-toned with warm ink text. The wax seal retains a realistic deep burgundy. Petal shapes were upgraded to organic two-lobe forms with 3D tumble + lateral sway physics. The names use a gold-foil shimmer instead of a crimson gradient. The medallion is a champagne-gold ring on ivory. The RSVP button is champagne gold. The envelope is warm cotton paper with gold foil border. No external images — all CSS/SVG.
 
 `design-9` («کاغذ و مهر») is the same wedding dressed as a **real printed suite**: heavy cotton paper, blind-embossed florals, a stacked deck edge, foil type, an irregular wax seal, all on velvet. It reuses design-8's deck/seal/reveal mechanics but replaces every material.
 
 The user still prefers **`design-1`**.
+
+## Design-8 — as overhauled (2026-12-08)
+
+**Palette** (replaces the original maroon token set entirely):
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--ivory-50` | `#fdfaf4` | lightest background / medallion interior |
+| `--ivory-100` | `#f9f3e6` | main background gradient mid-stop |
+| `--ivory-200` | `#f3e9d4` | background gradient deep stop |
+| `--wax` | `#7a1f30` | burgundy wax seal (only red in the design) |
+| `--gold` | `#c9a84c` | main gold accent |
+| `--gold-bright` | `#e8d08a` | highlight gold |
+| `--gold-foil` | `#f5e4a0` | shimmer peak for names |
+| `--gold-deep` | `#8c6a28` | gold text / labels |
+| `--ink` | `#2e1f0f` | primary text on ivory |
+| `--ink-mid` | `#4a3522` | secondary text |
+| `--ink-soft` | `#6b5140` | muted text |
+| `--paper` | `#fdfaf2` | sheet background |
+
+All `--maroon-*`, `--wine`, `--rose` tokens were removed from `styles.css`. The HTML `data-tone` attributes on every page are now `light` (previously several pages were `dark`).
+
+**Background**: `.bg` uses a warm radial gradient (`#fdf9ee → #f7eed8 → #e4d6b4`), a subtle linen-weave SVG damask at `opacity: .08`, and a champagne-gold glow. No dark velvet.
+
+**Petals**: each `.petal` span is an organic two-lobe rose shape built from `::before`/`::after` pseudo-elements (no images). JS randomises `--x`, `--dur`, `--delay`, `--rot`, `--spin`, `--tilt`, `--flip`, `--sway`. Two CSS animations run simultaneously: `petalFall` (translateY + rotate3d) and `petalSway` (lateral margin oscillation). Colours are blush/champagne/ivory (`#f3e0d4`, `#faf1e2`, `#f7e4d8`).
+
+**Names**: `.names__word` uses a `@supports (background-clip: text)` block with a gold-foil gradient (`--gold-deep → --gold-bright → --gold-foil → --gold-bright → --gold-deep`) and a slow `shimmer` keyframe sweeping left→right every 9 s.
+
+**Medallion**: champagne-gold ring on ivory radial background, with `--gold-deep` numerals. No crimson interior.
+
+**RSVP button (`.btn--wax`)**: champagne-gold gradient, not crimson.
+
+**Envelope**: warm cotton-paper gradient (`#fdfaf2 → #f7eed8 → #ecdcbe`), gold foil border `rgba(180,148,72,.45)`.
+
+**Wax seal**: retains the realistic deep burgundy `#8c1f30 → #5e0f1e` gradient with irregular blob shape — this is the only saturated colour in the design.
+
+**HTML changes**:
+- `<meta color-scheme>` changed to `light`
+- `<meta theme-color>` changed to `#f7eed8`
+- All `data-tone="dark"` page attributes changed to `data-tone="light"`
+- `body` `data-tone` changed to `light`
+
+**JS changes** (`main.js`):
+- Petal physics: 14 petals on mobile (< 430 px), 22 on desktop; randomised `--spin` (±60–240°), `--tilt` (20–70° rotateX), `--flip` (±20° rotateY), `--sway` (12–40 px lateral margin oscillation)
+- Added `data-countdown` module: reads the target date, renders `X روز · X ساعت · X دقیقه` in Persian digits
+- All other scroll-snap, pager, seal-open, reveal mechanics unchanged
+
+---
+
+`design-9` is the same wedding dressed as a **real printed suite**: heavy cotton paper, blind-embossed florals, a stacked deck edge, foil type, an irregular wax seal, all on velvet. It reuses design-8's deck/seal/reveal mechanics but replaces every material.
 
 ## The new request
 

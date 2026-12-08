@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#3d0814">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7eed8">
 <title>امیرحسین و فاطمه — دعوت‌نامه</title>
 <meta name="description" content="دعوت‌نامهٔ عروسی امیرحسین و فاطمه — جمعه ۲۰ آذر ۱۴۰۵، ساعت ۱۷:۰۰، تالار قصر آیینه، تهران.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233d0814'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23d4af6a' stroke-width='1'/%3E%3Cpath d='M16 22s-5.4-3.2-5.4-6.6A3 3 0 0 1 16 13.5a3 3 0 0 1 5.4 1.9c0 3.4-5.4 6.6-5.4 6.6z' fill='none' stroke='%23d4af6a' stroke-width='1.1'/%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="at-cover" data-tone="dark">
+<body class="at-cover" data-tone="light">
 
 <!-- ============================== backdrop ============================== -->
 
@@ -56,24 +56,40 @@
 <main class="deck" data-deck tabindex="0" aria-label="صفحه‌های دعوت‌نامه">
 
   <!-- 01 — cover -->
-  <section class="page page--cover" id="cover" data-page="0" data-tone="dark" aria-label="جلد">
+  <section class="page page--cover" id="cover" data-page="0" data-tone="light" aria-label="جلد">
     <img class="cover__arch" src="assets/arch.svg" alt="" aria-hidden="true">
 
     <div class="page__inner cover">
       <div class="envelope" data-envelope>
+
+        <!-- letter tucked inside the pocket -->
         <span class="envelope__letter" aria-hidden="true">
           <span class="envelope__kicker">دعوت‌نامهٔ عروسی</span>
           <span class="envelope__names">امیرحسین و فاطمه</span>
           <span class="envelope__date">جمعه ۲۰ آذر ۱۴۰۵</span>
         </span>
 
-        <span class="envelope__flap" aria-hidden="true">
-          <img class="envelope__emboss" src="assets/sprig.svg" alt="">
-          <svg class="envelope__v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 0 50 100 100 0"/>
-          </svg>
-          <span class="envelope__tap">برای گشودن<br>مهر را لمس کنید</span>
-        </span>
+        <!-- the invitation card that gets pulled out -->
+        <div class="envelope__card" aria-hidden="true">
+          <span class="envelope__card-kicker">دعوت‌نامهٔ عروسی</span>
+          <span class="envelope__card-names">امیرحسین و فاطمه</span>
+          <img class="envelope__card-sprig" src="assets/sprig.svg" alt="">
+          <span class="envelope__card-date">جمعه ۲۰ آذر ۱۴۰۵</span>
+        </div>
+
+        <!-- pocket front: clips the card so it appears to rise from inside -->
+        <div class="envelope__pocket" aria-hidden="true"></div>
+
+        <!-- 3D flap hinge -->
+        <div class="envelope__hinge" aria-hidden="true">
+          <div class="envelope__flap">
+            <img class="envelope__emboss" src="assets/sprig.svg" alt="">
+            <svg class="envelope__v" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 50 100 100 0"/>
+            </svg>
+            <span class="envelope__tap">برای گشودن<br>مهر را لمس کنید</span>
+          </div>
+        </div>
 
         <img class="envelope__corner envelope__corner--l" src="assets/sprig.svg" alt="">
         <img class="envelope__corner envelope__corner--r" src="assets/sprig.svg" alt="">
@@ -121,7 +137,7 @@
   </section>
 
   <!-- 03 — date & venue -->
-  <section class="page page--when" id="when" data-page="2" data-tone="dark" aria-label="تاریخ و مکان">
+  <section class="page page--when" id="when" data-page="2" data-tone="light" aria-label="تاریخ و مکان">
     <div class="page__inner when">
       <p class="kicker rise">روزِ ما</p>
 
@@ -145,7 +161,7 @@
   </section>
 
   <!-- 04 — program -->
-  <section class="page page--program" id="program" data-page="3" data-tone="dark" aria-label="برنامهٔ شب">
+  <section class="page page--program" id="program" data-page="3" data-tone="light" aria-label="برنامهٔ شب">
     <div class="page__inner programpage">
       <p class="kicker rise">برنامهٔ شب</p>
       <h2 class="script script--gold programpage__title rise" style="--d:70ms">از عقد تا آخرین رقص</h2>
@@ -189,7 +205,7 @@
   </section>
 
   <!-- 05 — poem -->
-  <section class="page page--poem" id="poem" data-page="4" data-tone="dark" aria-label="شعر">
+  <section class="page page--poem" id="poem" data-page="4" data-tone="light" aria-label="شعر">
     <div class="page__inner poem">
       <img class="poem__sprig rise" src="assets/sprig.svg" alt="" width="308" height="100">
       <p class="kicker rise" style="--d:90ms">از دفترِ حافظ</p>
