@@ -284,8 +284,7 @@ body.at-cover .petals { opacity: .55; }
   transition: opacity .55s var(--ease);
 }
 
-.chrome__mark,
-.chrome__cta { pointer-events: auto; }
+.chrome__mark { pointer-events: auto; }
 
 .chrome__mark {
   display: inline-flex;
@@ -294,6 +293,9 @@ body.at-cover .petals { opacity: .55; }
   gap: 2px;
   width: 40px;
   height: 40px;
+  /* Gulzar's Latin ink sits high in the line box — bring the monogram down
+     to the optical centre of the roundel. */
+  padding-top: 8px;
   border-radius: 50%;
   border: 1px solid rgba(180, 148, 72, .45);
   background: rgba(253, 250, 244, .78);
@@ -310,7 +312,7 @@ body.at-cover .petals { opacity: .55; }
 
 .chrome__mark i {
   font-style: normal;
-  font-size: .44rem;
+  font-size: .52rem;
   opacity: .65;
   transform: translateY(-1px);
 }
@@ -327,23 +329,6 @@ body.at-cover .petals { opacity: .55; }
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
-
-.chrome__cta {
-  font-size: .67rem;
-  font-weight: 500;
-  color: var(--ink-mid);
-  text-decoration: none;
-  border: 1px solid rgba(180, 148, 72, .45);
-  border-radius: 999px;
-  padding: 5px 12px;
-  background: rgba(253, 250, 244, .78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgba(100, 70, 20, .10);
-  transition: background .3s, color .3s, border-color .3s;
-}
-
-.chrome__cta:hover { background: rgba(253, 250, 244, .95); }
 
 /* chrome on the cover (less contrast needed) */
 body.at-cover .chrome { opacity: .88; }
@@ -425,7 +410,7 @@ body.at-cover .chrome { opacity: .88; }
 
 .envelope {
   position: relative;
-  width: clamp(248px, 74vw, 360px);
+  width: clamp(248px, 74vw, 400px);
   aspect-ratio: .7;
   /* no 3D perspective — the fold is a clip-path morph */
   border-radius: 3px;
@@ -623,7 +608,7 @@ body.at-cover .chrome { opacity: .88; }
   z-index: 5;
   display: grid;
   place-items: center;
-  width: clamp(66px, 20vw, 88px);
+  width: clamp(72px, 21vw, 96px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 46% 54% 53% 47% / 51% 47% 53% 49%;
@@ -660,14 +645,22 @@ body.at-cover .chrome { opacity: .88; }
 .seal__mono {
   display: block;
   font-family: var(--font-script);
-  font-size: clamp(1.05rem, 4.6vw, 1.42rem);
+  font-size: clamp(1rem, 4.6vw, 1.22rem);
   line-height: 1;
-  transform: translateY(-2px);
+  letter-spacing: .02em;
+  /* Gulzar's glyphs sit in the upper half of its line box — nudge the ink to
+     the optical centre of the seal instead of centring the line box. */
+  transform: translateY(.22em);
   text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
 }
 
 .seal:hover { transform: translate(-50%, -50%) scale(1.05); }
 .seal:active { transform: translate(-50%, -50%) scale(.94); }
+
+/* one-time “tap me” glow when the sealed cover settles */
+.seal[data-open] {
+  animation: sealGlow 2.8s var(--ease-out) 1.2s 2;
+}
 
 /* ── the card that gets pulled out ───────────────────────────────────── */
 /*
@@ -762,12 +755,11 @@ body.at-cover .chrome { opacity: .88; }
                            envelope instead of an empty page.
 */
 
-/* Stage 1 — seal cracks off */
+/* Stage 1 — the seal “presses” and starts to lift, no spin */
 .is-breaking .seal {
-  transform: translate(-50%, -50%) scale(.35) rotate(-25deg) translateY(-20px);
-  opacity: 0;
+  transform: translate(-50%, calc(-50% - 4px)) scale(1.015);
   pointer-events: none;
-  transition: transform .3s var(--ease), opacity .25s;
+  transition: transform .3s var(--ease);
 }
 .is-breaking .envelope__tap {
   opacity: 0;
@@ -782,7 +774,19 @@ body.at-cover .chrome { opacity: .88; }
     clip-path .8s cubic-bezier(.35, .9, .25, 1),
     filter .4s ease;
 }
-.is-opening .seal { opacity: 0; pointer-events: none; transition: none; }
+/* The wax seal is stuck to the flap, so it travels up with the folding point
+   and is swallowed by the envelope's top edge — the same motion and easing as
+   the flap, with a late fade so it disappears into the fold. */
+.is-opening .seal {
+  top: -4%;
+  transform: translate(-50%, -50%) scale(.9);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top .8s cubic-bezier(.35, .9, .25, 1),
+    transform .8s cubic-bezier(.35, .9, .25, 1),
+    opacity .32s ease .52s;
+}
 .is-opening .envelope__tap { opacity: 0; transition: none; }
 
 /* Stage 3 — card rises out */
@@ -822,43 +826,54 @@ body.at-cover .chrome { opacity: .88; }
   box-shadow: 0 -9px 16px -11px rgba(80, 55, 15, .34);
 }
 /* blind-embossed monogram disc on the opened envelope front */
+.is-open .envelope__pocket {
+  --mono-size: clamp(64px, 22vw, 96px);
+}
 .is-open .envelope__pocket::before {
-  content: "س · ا";
+  content: "S & A";
   position: absolute;
   left: 50%;
-  top: 45%;
-  width: clamp(64px, 22vw, 84px);
+  top: 41%;
+  width: var(--mono-size);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, calc(-50% + .22em));
   display: grid;
   place-items: center;
-  padding-bottom: .06em;
   border-radius: 50%;
   border: 1px solid rgba(157, 120, 55, .3);
+  outline: 1px solid rgba(157, 120, 55, .16);
+  outline-offset: 7px;
   background: transparent;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .5),
     inset 0 -1px 2px rgba(120, 90, 40, .12);
   font-family: var(--font-script);
-  font-size: clamp(.95rem, 4.3vw, 1.2rem);
-  color: rgba(122, 92, 40, .52);
+  font-size: clamp(1rem, 4.4vw, 1.28rem);
+  line-height: 1;
+  letter-spacing: .02em;
+  color: rgba(115, 86, 36, .6);
   text-shadow:
     0 1px 0 rgba(255, 255, 255, .9),
     0 -1px 1px rgba(120, 90, 40, .18);
   pointer-events: none;
 }
 
-/* the faint outer press-ring around the embossed disc */
+/* the small blind-embossed caption under the monogram */
 .is-open .envelope__pocket::after {
-  content: "";
+  content: "دعوت‌نامه";
   position: absolute;
   left: 50%;
-  top: 45%;
-  width: clamp(76px, 26vw, 98px);
-  aspect-ratio: 1;
+  top: calc(41% + (var(--mono-size) / 2) + 15px);
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(157, 120, 55, .16);
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.9vw, 12px);
+  line-height: 1;
+  letter-spacing: .16em;
+  color: rgba(105, 77, 28, .72);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .9),
+    0 -1px 1px rgba(120, 90, 40, .14);
+  white-space: nowrap;
   pointer-events: none;
 }
 .is-open .seal,
@@ -1491,11 +1506,16 @@ body.is-opened .cover__hint {
 .seal--static {
   position: static;
   transform: none;
-  width: clamp(50px, 14vw, 66px);
+  width: clamp(56px, 15.5vw, 70px);
   pointer-events: none;
   animation: none;
   margin-bottom: 2px;
   /* slightly smaller and no hover effect */
+}
+
+.seal--static .seal__mono {
+  font-size: clamp(.84rem, 3.6vw, 1rem);
+  letter-spacing: .04em;
 }
 
 .seal--static::after { animation: sealPulse 3.4s var(--ease-out) infinite; }
@@ -1592,6 +1612,12 @@ body.is-opened .cover__hint {
   100% { transform: scale(1.18); opacity: 0; }
 }
 
+/* two soft gold beats, then the seal settles */
+@keyframes sealGlow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(220, 185, 120, 0)); }
+  45%       { filter: drop-shadow(0 0 9px rgba(220, 185, 120, .5)); }
+}
+
 /* medallion halo breathe */
 @keyframes halo {
   0%, 100% { transform: scale(1);    opacity: 1; }
@@ -1648,6 +1674,9 @@ body.is-opened .cover__hint {
   .arch__line { animation: none; stroke-dashoffset: 0; }
   .petal { animation: none !important; }
   .grain { display: none; }
+  .seal::after,
+  .seal--static::after { animation: none; }
+  .seal[data-open] { animation: none; }
   .js .page:not(.page--cover):not(.is-live) { opacity: 1; }
   .js .page.is-live { animation: none; opacity: 1; }
   .js .page.is-live .rise { animation: none; opacity: 1; }
