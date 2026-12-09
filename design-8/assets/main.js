@@ -218,21 +218,37 @@
   const countEl = document.querySelector('[data-countdown]');
   if (countEl) {
     const target = new Date('2026-12-31T18:00:00+03:30').getTime();
+    const parts = {
+      d: countEl.querySelector('[data-count="d"]'),
+      h: countEl.querySelector('[data-count="h"]'),
+      m: countEl.querySelector('[data-count="m"]'),
+      s: countEl.querySelector('[data-count="s"]'),
+    };
+    const done = countEl.querySelector('.countdown__done');
+    let timer = 0;
 
     function tick() {
       const diff = target - Date.now();
-      if (diff <= 0) { countEl.textContent = 'امروز'; return; }
+      if (diff <= 0) {
+        countEl.classList.add('is-ended');
+        if (done) done.hidden = false;
+        if (timer) clearInterval(timer);
+        return;
+      }
 
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000)  / 60000);
+      const s = Math.floor((diff % 60000)     / 1000);
 
-      const fmt = n => String(n).replace(/\d/g, x => FA[+x]);
-      countEl.textContent = `${fmt(d)} روز · ${fmt(h)} ساعت · ${fmt(m)} دقیقه`;
+      if (parts.d) parts.d.textContent = fa(d);
+      if (parts.h) parts.h.textContent = fa(h);
+      if (parts.m) parts.m.textContent = fa(m);
+      if (parts.s) parts.s.textContent = fa(s);
     }
 
     tick();
-    setInterval(tick, 30000);
+    timer = setInterval(tick, 1000);
   }
 
 })();
