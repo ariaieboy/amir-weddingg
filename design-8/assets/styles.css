@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* ==========================================================================
    design-8 — «مهر و گل»
    Ivory linen · champagne gold arch · embossed cream paper · wax seal · petals
@@ -498,7 +499,7 @@ body.at-cover .chrome { opacity: .88; }
 /* when the flap folds open: apex moves to the top edge */
 .is-opening .envelope__flap,
 .is-rising .envelope__flap,
-.is-exiting .envelope__flap {
+.is-open .envelope__flap {
   clip-path: polygon(0 0, 100% 0, 50% 0%);
   filter: none;
   transition:
@@ -690,13 +691,14 @@ body.at-cover .chrome { opacity: .88; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* content hugs the top so it stays in the part that shows above the pocket */
+  justify-content: flex-start;
   gap: 8px;
-  padding: 20px 18px;
+  padding: 12% 18px 18px;
   text-align: center;
-  /* tucked inside the envelope — top edge just below the flap line */
-  transform: translateY(45%);
-  transition: transform .9s cubic-bezier(.22, .8, .32, 1);
+  /* fully tucked inside — completely hidden behind the front panel */
+  transform: translateY(66%);
+  transition: transform .9s cubic-bezier(.22, .8, .32, 1), box-shadow .6s ease;
   overflow: hidden;
 }
 
@@ -755,8 +757,9 @@ body.at-cover .chrome { opacity: .88; }
   Stage 1  .is-breaking  : seal pops off + tap hint fades
   Stage 2  .is-opening   : flap triangle apex moves up (clip-path morph)
   Stage 3  .is-rising    : card slides up to visible position
-  Stage 4  .is-exiting   : envelope fades, fixed overlay covers screen,
-                            then page 2 fades in on top
+  Stage 4  .is-open      : final opened-envelope state (persists), so
+                           scrolling back to the cover shows the opened
+                           envelope instead of an empty page.
 */
 
 /* Stage 1 — seal cracks off */
@@ -793,28 +796,92 @@ body.at-cover .chrome { opacity: .88; }
 }
 .is-rising .seal { opacity: 0; pointer-events: none; transition: none; }
 .is-rising .envelope__tap { opacity: 0; transition: none; }
-.is-rising .envelope__letter { opacity: 0; transition: opacity .3s; }
 
-/* Stage 4 — envelope fades, overlay takes over */
-.is-exiting .envelope__card {
-  transform: translateY(0);
-  transition: none;
+/* Stage 4 — final opened state, kept on the page afterwards */
+.is-open .envelope__card {
+  transform: translateY(-4%);
+  /* clip the card at the envelope's front edge so it reads as tucked in */
+  clip-path: inset(0 0 30.5% 0);
+  transition: transform .6s cubic-bezier(.22, .8, .32, 1), box-shadow .6s ease;
+  box-shadow:
+    0 12px 22px -10px rgba(80, 55, 15, .3),
+    inset 0 0 0 1px rgba(180, 148, 72, .34);
 }
-.is-exiting .envelope__flap {
+.is-open .envelope__flap {
   clip-path: polygon(0 0, 100% 0, 50% 0%);
   transition: none;
 }
-.is-exiting .envelope__letter,
-.is-exiting .envelope__corner,
-.is-exiting .envelope__hinge,
-.is-exiting .seal {
-  opacity: 0;
-  transition: opacity .3s;
-}
-/* the whole envelope wrapper fades */
-.is-exiting {
+.is-open .envelope__letter {
   opacity: 0;
   transition: opacity .4s ease;
+}
+/* the front panel becomes the envelope's own paper with a crisp top edge */
+.is-open .envelope__pocket {
+  background: none;
+  border-top-color: rgba(157, 120, 55, .38);
+  box-shadow: 0 -9px 16px -11px rgba(80, 55, 15, .34);
+}
+/* blind-embossed monogram disc on the opened envelope front */
+.is-open .envelope__pocket::before {
+  content: "س · ا";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: clamp(64px, 22vw, 84px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding-bottom: .06em;
+  border-radius: 50%;
+  border: 1px solid rgba(157, 120, 55, .3);
+  background: transparent;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .5),
+    inset 0 -1px 2px rgba(120, 90, 40, .12);
+  font-family: var(--font-script);
+  font-size: clamp(.95rem, 4.3vw, 1.2rem);
+  color: rgba(122, 92, 40, .52);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .9),
+    0 -1px 1px rgba(120, 90, 40, .18);
+  pointer-events: none;
+}
+
+/* the faint outer press-ring around the embossed disc */
+.is-open .envelope__pocket::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: clamp(76px, 26vw, 98px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(157, 120, 55, .16);
+  pointer-events: none;
+}
+.is-open .seal,
+.is-open .envelope__tap {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+/* the open mouth of the envelope: soft inner shadow at the top */
+.is-open::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(180deg,
+    rgba(122, 92, 40, .11) 0%,
+    rgba(122, 92, 40, .04) 48%,
+    transparent 100%
+  );
 }
 
 /* ── exit overlay ─────────────────────────────────────────────────────── */
@@ -1010,6 +1077,17 @@ body.at-cover .chrome { opacity: .88; }
 }
 
 .page__hint svg { opacity: .6; }
+
+/* cover hint — appears only after the envelope has been opened */
+.cover__hint {
+  opacity: 0;
+  visibility: hidden;
+}
+body.is-opened .cover__hint {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease .2s;
+}
 
 /* ── when page ────────────────────────────────────────────────────────── */
 
@@ -1396,8 +1474,8 @@ body.at-cover .chrome { opacity: .88; }
 
 .rsvp__rows a:hover { background: rgba(255,255,255,.85); }
 
-.rsvp__rows a span { flex: 1; color: var(--ink-soft); }
-.rsvp__rows a b    { font-weight: 500; color: var(--ink-mid); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
+.rsvp__rows a span { flex: 0 0 auto; color: var(--ink-soft); }
+.rsvp__rows a b    { flex: 1 1 auto; min-width: 0; font-weight: 500; color: var(--ink-mid); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rsvp__rows a i    { font-style: normal; opacity: .4; font-size: .9em; flex-shrink: 0; }
 
 .rsvp__close {

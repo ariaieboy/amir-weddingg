@@ -86,10 +86,12 @@
       wrapper.classList.add('is-rising');
     }, 1150);
 
-    /* Stage 4 — envelope fades, fixed ivory overlay covers screen (2050ms) */
+    /* Stage 4 — settle into the opened state + ivory overlay for the scroll
+       to page 2. The opened envelope stays on the cover page afterwards. */
     setTimeout(() => {
       wrapper.classList.remove('is-rising');
-      wrapper.classList.add('is-exiting');
+      wrapper.classList.add('is-open');
+      body.classList.add('is-opened');
 
       /* create a fixed ivory overlay that fades in over everything */
       const overlay = document.createElement('div');
@@ -110,7 +112,7 @@
       const pager = document.querySelector('.pager');
       if (pager) pager.classList.add('is-visible');
 
-      goTo(1);
+      goTo(1, 'auto');
       setCurrent(1, true);
 
       /* remove the overlay after page 2 has faded in */
@@ -215,7 +217,7 @@
 
   const countEl = document.querySelector('[data-countdown]');
   if (countEl) {
-    const target = new Date('2026-12-11T17:00:00+03:30').getTime();
+    const target = new Date('2026-12-31T18:00:00+03:30').getTime();
 
     function tick() {
       const diff = target - Date.now();
