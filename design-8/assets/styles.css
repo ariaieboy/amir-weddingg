@@ -833,7 +833,7 @@ body.at-cover .chrome { opacity: .88; }
   content: "S & A";
   position: absolute;
   left: 50%;
-  top: 41%;
+  top: 46%;
   width: var(--mono-size);
   aspect-ratio: 1;
   transform: translate(-50%, calc(-50% + .22em));
@@ -858,24 +858,6 @@ body.at-cover .chrome { opacity: .88; }
   pointer-events: none;
 }
 
-/* the small blind-embossed caption under the monogram */
-.is-open .envelope__pocket::after {
-  content: "دعوت‌نامه";
-  position: absolute;
-  left: 50%;
-  top: calc(41% + (var(--mono-size) / 2) + 15px);
-  transform: translate(-50%, -50%);
-  font-family: var(--font-body);
-  font-size: clamp(10px, 2.9vw, 12px);
-  line-height: 1;
-  letter-spacing: .16em;
-  color: rgba(105, 77, 28, .72);
-  text-shadow:
-    0 1px 0 rgba(255, 255, 255, .9),
-    0 -1px 1px rgba(120, 90, 40, .14);
-  white-space: nowrap;
-  pointer-events: none;
-}
 .is-open .seal,
 .is-open .envelope__tap {
   opacity: 0;
@@ -1196,9 +1178,23 @@ body.is-opened .cover__hint {
 }
 
 .venuecard__addr {
-  margin: 1px 0 0;
+  margin: 3px 0 0;
   font-size: clamp(.72rem, 3.2vw, .82rem);
   color: var(--ink-soft);
+}
+
+.venuecard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.venuecard__actions .btn {
+  margin-top: 0;
+  padding: 7px 12px;
+  font-size: .72rem;
 }
 
 /* ── buttons ──────────────────────────────────────────────────────────── */
@@ -1346,7 +1342,7 @@ body.is-opened .cover__hint {
 .program::before {
   content: "";
   position: absolute;
-  /* RTL: rule on the right side (near the dots column) */
+  /* centred rule through the dots column */
   right: calc(50% - .5px);
   top: 10px;
   bottom: 10px;
@@ -1360,6 +1356,9 @@ body.is-opened .cover__hint {
 }
 
 .program__row {
+  /* LTR track order puts the time column on the left and the text on the
+     right; the Persian text itself stays RTL via .program__body below. */
+  direction: ltr;
   display: grid;
   grid-template-columns: 1fr 8px 1fr;
   align-items: start;
@@ -1370,7 +1369,7 @@ body.is-opened .cover__hint {
 .program__time {
   font-size: .68rem;
   color: var(--gold-soft);
-  text-align: right;
+  text-align: left;
   direction: rtl;
   align-self: center;
   line-height: 1.5;
@@ -1390,7 +1389,8 @@ body.is-opened .cover__hint {
 }
 
 .program__body {
-  text-align: left;
+  direction: rtl;
+  text-align: right;
 }
 
 .program__body h3 {
