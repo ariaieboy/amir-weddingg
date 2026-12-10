@@ -63,6 +63,48 @@
     });
   }
 
+  /* ─── background music ────────────────────────────────────────────────── */
+
+  const music = document.querySelector('[data-music]');
+  const musicToggle = document.querySelector('[data-music-toggle]');
+  const MUSIC_VOLUME = 0.5; /* standard background level — not loud, not faint */
+
+  function refreshMusicBtn() {
+    if (!music || !musicToggle) return;
+    const muted = music.muted || music.paused;
+    musicToggle.classList.toggle('is-muted', muted);
+    musicToggle.setAttribute('aria-pressed', String(muted));
+    musicToggle.setAttribute('aria-label', muted ? 'پخش موسیقی' : 'قطع موسیقی');
+  }
+
+  function startMusic() {
+    if (!music) return;
+    music.volume = MUSIC_VOLUME;
+    music.muted = false;
+    const played = music.play();
+    if (played && played.catch) played.catch(() => {}); /* needs a user gesture — the seal tap */
+    refreshMusicBtn();
+  }
+
+  if (musicToggle) {
+    musicToggle.addEventListener('click', () => {
+      if (!music) return;
+      if (music.paused) startMusic();
+      else {
+        music.muted = !music.muted;
+        refreshMusicBtn();
+      }
+    });
+  }
+
+  if (music) {
+    music.volume = MUSIC_VOLUME;
+    music.addEventListener('play', refreshMusicBtn);
+    music.addEventListener('pause', refreshMusicBtn);
+    music.addEventListener('volumechange', refreshMusicBtn);
+    refreshMusicBtn();
+  }
+
   /* ─── open cover ──────────────────────────────────────────────────────── */
 
   function openCover() {
@@ -129,10 +171,11 @@
   if (seal) {
     seal.addEventListener('click', e => {
       e.preventDefault();
+      startMusic();
       openCover();
     });
     seal.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCover(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startMusic(); openCover(); }
     });
   }
 

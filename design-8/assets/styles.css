@@ -381,6 +381,46 @@ body.at-cover .chrome { opacity: .88; }
   box-shadow: 0 0 8px rgba(201, 168, 76, .5);
 }
 
+/* ------------------------------ music toggle ------------------------------ */
+
+.music-toggle {
+  position: fixed;
+  inset-inline-end: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 148, 72, .45);
+  background: rgba(253, 250, 244, .82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--gold-deep);
+  box-shadow: 0 4px 16px rgba(100, 70, 20, .18);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease), background .3s, color .3s;
+}
+
+body.is-opened .music-toggle {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.music-toggle:hover { background: rgba(253, 250, 244, .95); }
+
+.music-toggle__slash { display: none; }
+.music-toggle.is-muted .music-toggle__waves { display: none; }
+.music-toggle.is-muted .music-toggle__slash { display: block; }
+.music-toggle.is-muted { color: var(--ink-soft); }
+
 /* --------------------------------- cover --------------------------------- */
 
 .page--cover { padding: 8vh 18px 5vh; }
